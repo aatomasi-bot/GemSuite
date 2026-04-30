@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoseTrack | Clinical Dashboard</title>
+    <!-- The name below MUST match your CSS filename exactly -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="brand">
+            <h1>Dose<span>Track</span></h1>
+        </div>
+        <button id="menuBtn" class="btn-icon">☰</button>
+    </header>
+
+    <main class="app-container">
+        <!-- Search and Filter Section -->
+        <section class="controls">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Search patients or file #...">
+                <button id="clearSearch">✕</button>
+            </div>
+            
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="all">All Patients <span id="cnt-all">0</span></button>
+                <button class="tab-btn" data-tab="scheduled">Scheduled <span id="cnt-scheduled">0</span></button>
+                <button class="tab-btn" data-tab="overdue">Overdue <span id="cnt-overdue">0</span></button>
+            </nav>
+        </section>
+
+        <!-- Dynamic Content -->
+        <div id="mainContent" class="patient-grid">
+            <!-- Cards will be injected here by app.js -->
+        </div>
+    </main>
+
+    <!-- This is hidden by CSS until triggered -->
+    <div id="injectionModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Confirm Injection</h2>
+            <div class="input-group">
+                <label>Injection Site *</label>
+                <select id="injSiteSelect">
+                    <option value="">Select site...</option>
+                    <option value="LD">Left Deltoid</option>
+                    <option value="RD">Right Deltoid</option>
+                    <option value="LG">Left Gluteal</option>
+                    <option value="RG">Right Gluteal</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Comments</label>
+                <textarea id="injComments" placeholder="Notes..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button id="injCancelBtn" class="btn-secondary">Cancel</button>
+                <button id="injConfirmBtn" class="btn-primary">Confirm & Log</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loader-mask">
+        <div class="spinner"></div>
+        <p>Syncing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
